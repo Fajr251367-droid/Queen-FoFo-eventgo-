@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>EventGO - Carousel Layout</title>
+
+<style>
+/* ===== COLOR PALETTE =====
+Primary: #6A1B9A (Purple)
+Secondary: #00ACC1 (Teal)
+Accent: #FF7043 (Orange)
+Background: #FAFAFA
+Text: #333333
+=========================== */
+
+body{
+    margin:0;
+    font-family:Verdana, sans-serif;
+    background:#FAFAFA;
+    width:1200px;   /* Fixed width (NO responsive design) */
+}
+
+/* ===== HEADER ===== */
+header{
+    background:#6A1B9A;
+    color:white;
+    padding:20px;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:bold;
+    display:inline-block;
+}
+
+nav{
+    float:right;
+    margin-top:5px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:bold;
+}
+
+/* ===== CAROUSEL ===== */
+.carousel{
+    width:1200px;
+    height:350px;
+    position:relative;
+    overflow:hidden;
+}
+
+.slide{
+    width:1200px;
+    height:350px;
+    position:absolute;
+    top:0;
+    left:0;
+    display:none;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+}
+
+.caption{
+    position:absolute;
+    bottom:40px;
+    left:60px;
+    background:rgba(0,0,0,0.6);
+    color:white;
+    padding:15px;
+}
+
+/* ===== EVENTS SECTION ===== */
+.events{
+    padding:30px;
+}
+
+.event-box{
+    width:300px;
+    background:white;
+    display:inline-block;
+    margin:15px;
+    padding:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+.event-box button{
+    background:#FF7043;
+    border:none;
+    color:white;
+    padding:8px 12px;
+    cursor:pointer;
+}
+
+/* ===== LOGIN TABS ===== */
+.login-area{
+    background:white;
+    width:400px;
+    margin:40px auto;
+    padding:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+.tabs{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.tabs button{
+    padding:10px 20px;
+    border:none;
+    background:#00ACC1;
+    color:white;
+    cursor:pointer;
+}
+
+.active-tab{
+    background:#6A1B9A;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+}
+
+input{
+    margin-bottom:10px;
+    padding:8px;
+}
+
+.submit-btn{
+    background:#6A1B9A;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+}
+
+footer{
+    background:#6A1B9A;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<span class="logo">🎟 EventGO</span>
+<nav>
+<a href="#">Home</a>
+<a href="#">Events List</a>
+<a href="#login">Login / Sign Up</a>
+</nav>
+</header>
+
+<!-- ===== CAROUSEL ===== -->
+<div class="carousel">
+    <div class="slide" style="display:block;">
+        <img src="images/2.jfif">
+        <div class="caption">
+            <h2></h2>
+            <p>Book your tickets today!</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="images/6.png">
+        <div class="caption">
+            <h2>Hotel Expo</h2>
+            <p>Explore innovation & networking</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="images/7.jpg">
+        <div class="caption">
+            <h2></h2>
+            <p>Experience the thrill live</p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== EVENTS ===== -->
+<div class="events">
+<h2>Upcoming Events</h2>
+
+<div class="event-box">
+<img src="images/6.jpg">
+<h3>Hotel Expo</h3>
+<p>15 March 2026</p>
+<p>Dammam</p>
+<p>SAR 150</p>
+<button onclick="book()">Book Now</button>
+</div>
+
+<div class="event-box">
+<img src="images/8.png">
+<h3>Kids Coloring Championship</h3>
+<p>22 April 2026</p>
+<p>Riyadh</p>
+<p>SAR 200</p>
+<button onclick="book()">Book Now</button>
+</div>
+
+<div class="event-box">
+<img src="images/9.jpg">
+<h3>Music Festival</h3>
+<p>10 May 2026</p>
+<p>Jeddah</p>
+<p>SAR 300</p>
+<button onclick="book()">Book Now</button>
+</div>
+
+</div>
+
+<!-- ===== LOGIN / SIGNUP ===== -->
+<div class="login-area" id="login">
+<h2>Account Access</h2>
+
+<div class="tabs">
+<button class="active-tab" onclick="showLogin()">Login</button>
+<button onclick="showSignup()">Sign Up</button>
+</div>
+
+<form id="loginForm" onsubmit="return brokenLogin()">
+<input type="email" placeholder="Email" required>
+<input type="password" placeholder="Password" required>
+<a href="#">Forgot Password?</a>
+<button class="submit-btn">Login</button>
+</form>
+
+<form id="signupForm" style="display:none;" onsubmit="return brokenSignup()">
+<input type="text" placeholder="Full Name" required>
+<input type="email" placeholder="Email" required>
+<input type="password" placeholder="Password" required>
+<input type="password" placeholder="Confirm Password" required>
+<button class="submit-btn">Sign Up</button>
+</form>
+
+</div>
+
+<footer>
+© 2026 EventGO | Carousel Version
+</footer>
+
+<script>
+/* ===== CAROUSEL SCRIPT ===== */
+var index = 0;
+var slides = document.getElementsByClassName("slide");
+
+function showSlides(){
+    for(var i=0;i<slides.length;i++){
+        slides[i].style.display="none";
+    }
+    index++;
+    if(index > slides.length){ index = 1; }
+    slides[index-1].style.display="block";
+    setTimeout(showSlides,3000);
+}
+showSlides();
+
+/* ===== BOOKING ===== */
+function book(){
+    alert("Booking confirmed! Ticket ready to download.");
+}
+
+/* ===== BROKEN VALIDATION ===== */
+function brokenLogin(){
+    alert("Login successful (validation incomplete).");
+    return false;
+}
+
+function brokenSignup(){
+    alert("Sign Up successful (confirm password NOT checked).");
+    return false;
+}
+
+/* ===== TAB SWITCH ===== */
+function showLogin(){
+    document.getElementById("loginForm").style.display="flex";
+    document.getElementById("signupForm").style.display="none";
+}
+
+function showSignup(){
+    document.getElementById("loginForm").style.display="none";
+    document.getElementById("signupForm").style.display="flex";
+}
+</script>
+
+</body>
+</html>
